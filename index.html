@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConcilExpress v3 — Générateur officiel 100% autonome hors-ligne</title>
+  <style>
+    /* ===================================================================== */
+    /* 1. RESET & VARIABLES CSS AUTONOMES (ZÉRO DÉPENDANCE EXTERNE)          */
+    /* ===================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --rose-border: #fecdd3;
+      --indigo: #4338ca;
+      --indigo-light: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: "Liberation Serif", "Times New Roman", Times, Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===================================================================== */
+    /* 2. BARRE SUPÉRIEURE INSTITUTIONNELLE                                  */
+    /* ===================================================================== */
+    .app-header {
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1660px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #1d4ed8;
+      border: 1px solid #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-offline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #064e3b;
+      color: #a7f3d0;
+      border: 1px solid #047857;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f1f5f9;
+      transition: background 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: #334155;
+    }
+
+    .btn-header-danger {
+      background: #4c0519;
+      border-color: #881337;
+      color: #fecdd3;
+    }
+
+    .btn-header-danger:hover {
+      background: #881337;
+    }
+
+    .btn-header-primary {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px 15px;
+    }
+
+    .btn-header-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .badge-count {
+      background: #0f172a;
+      color: #6ee7b7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* ===================================================================== */
+    /* 3. GRILLE PRINCIPALE & PANNEAU DE SAISIE (GAUCHE)                     */
+    /* ===================================================================== */
+    .main-grid {
+      flex: 1;
+      max-width: 1660px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 1200px) {
+      .main-grid {
+        grid-template-columns: 520px 1fr;
+      }
+    }
+
+    .editor-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px;
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      padding: 18px;
+    }
+
+    .stack-md > * + * {
+      margin-top: 14px;
+    }
+
+    .stack-sm > * + * {
+      margin-top: 10px;
+    }
+
+    .info-callout {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      color: #1e3a8a;
+      font-size: 12px;
+    }
+
+    .info-callout-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    /* Champs de formulaire & boutons dictée vocale */
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .btn-mic {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .btn-mic:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-mic.recording {
+      background: #be123c;
+      border-color: #9f1239;
+      color: #ffffff;
+      animation: pulse-mic 1.3s infinite;
+    }
+
+    @keyframes pulse-mic {
+      0% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(190, 18, 60, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(190, 18, 60, 0); }
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .btn-secondary {
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Sélecteur des 6 actes officiels */
+    .act-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .act-option:hover {
+      background: var(--bg-subtle);
+    }
+
+    .act-option.selected {
+      background: var(--primary-light);
+      border-color: #2563eb;
+    }
+
+    .act-option input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .act-option-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .act-option-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .box-highlight-indigo {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--indigo-light);
+      border: 1px solid var(--indigo-border);
+      font-size: 12px;
+      color: #1e1b4b;
+    }
+
+    .box-highlight-amber {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* Cartes des parties */
+    .section-divider {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .party-card {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .party-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .btn-link-danger {
+      background: none;
+      border: none;
+      color: var(--rose);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .btn-add-party {
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--primary-border);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* Bibliothèque de clauses juridiques */
+    .clauses-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .clauses-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-clause {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--primary-border);
+      background: #ffffff;
+      color: var(--primary);
+      transition: all 0.12s;
+    }
+
+    .btn-clause:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-clause-emerald {
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+
+    .btn-clause-emerald:hover {
+      background: var(--emerald-light);
+    }
+
+    .btn-clause-amber {
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .btn-clause-amber:hover {
+      background: var(--amber-light);
+    }
+
+    /* Calculatrices juridiques */
+    .calc-card {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .calc-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .calc-output {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 10px 0;
+      line-height: 1.45;
+    }
+
+    .btn-calc-insert {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-calc-insert:hover {
+      background: var(--primary-hover);
+    }
+
+    /* ===================================================================== */
+    /* 4. COLONNE DROITE : BARRE D'ÉTAT A4 & APERÇU OFFICIEL                 */
+    /* ===================================================================== */
+    .preview-toolbar {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fill-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meter-bar-bg {
+      width: 110px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: #10b981;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .meter-label {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .meter-ok { color: #047857; }
+    .meter-warn { color: #b45309; }
+    .meter-danger { color: #be123c; }
+
+    .btn-compact-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .btn-compact-toggle.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .print-viewport {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 24px;
+    }
+
+    /* ===================================================================== */
+    /* 5. FEUILLE A4 OFFICIELLE (STANDARD & MODE COMPACT)                    */
+    /* ===================================================================== */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 13mm 15mm;
+      margin: 0 auto 24px auto;
+      background: #ffffff;
+      color: #111827;
+      font-family: var(--font-serif);
+      font-size: 9.8pt;
+      line-height: 1.46;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Mode compact A4 pour éviter le débordement sur 2 pages */
+    .a4-sheet.compact-mode {
+      padding: 9mm 11mm;
+      font-size: 8.8pt;
+      line-height: 1.32;
+    }
+
+    .a4-sheet.compact-mode .doc-header {
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .a4-sheet.compact-mode .doc-title-box {
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .a4-sheet.compact-mode .doc-section {
+      margin-bottom: 7px;
+    }
+
+    .a4-sheet.compact-mode .sign-box {
+      min-height: 82px;
+      padding: 6px;
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      gap: 12px;
+    }
+
+    .doc-rf {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 9.5pt;
+    }
+
+    .doc-motto {
+      font-style: italic;
+      font-size: 7.8pt;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .doc-copy-badge {
+      font-family: var(--font-sans);
+      display: inline-block;
+      padding: 4px 10px;
+      border: 2px solid #0f172a;
+      font-weight: 700;
+      font-size: 7.8pt;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #f1f5f9;
+    }
+
+    .doc-title-box {
+      border: 1.5px solid #0f172a;
+      background: #f8fafc;
+      padding: 8px 12px;
+      text-align: center;
+      margin-bottom: 11px;
+    }
+
+    .doc-title-box h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #020617;
+    }
+
+    .doc-title-box p {
+      font-size: 8pt;
+      font-style: italic;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .doc-section {
+      margin-bottom: 10px;
+    }
+
+    .doc-section-heading {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #94a3b8;
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .doc-parties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .doc-party-box {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      background: #ffffff;
+    }
+
+    .doc-party-role {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      margin-bottom: 4px;
+    }
+
+    .doc-text-justify {
+      text-align: justify;
+    }
+
+    .doc-terms-quote {
+      border-left: 2.5px solid #1e293b;
+      padding-left: 10px;
+    }
+
+    .doc-legal-footer {
+      font-size: 7.2pt;
+      color: #475569;
+      font-style: italic;
+      line-height: 1.32;
+      margin-bottom: 6px;
+    }
+
+    .sign-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #94a3b8;
+    }
+
+    .sign-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #94a3b8;
+    }
+
+    .sign-box {
+      border: 1px solid #334155;
+      padding: 7px 8px;
+      min-height: 102px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    .sign-box-conciliator {
+      background: #f8fafc;
+    }
+
+    /* ===================================================================== */
+    /* 6. MODALES & NOTIFICATIONS TOAST                                      */
+    /* ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 540px;
+      overflow: hidden;
+    }
+
+    .modal-dialog-lg {
+      max-width: 720px;
+    }
+
+    .modal-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header-amber {
+      background: #78350f;
+    }
+
+    .modal-header-rose {
+      background: #4c0519;
+    }
+
+    .modal-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 18px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      background: var(--bg-subtle);
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audit-list {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    .audit-list li {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #78350f;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      max-width: 440px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+    }
+
+    .stats-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .stat-table th, .stat-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: left;
+    }
+
+    /* ===================================================================== */
+    /* 7. RÈGLES D'IMPRESSION A4 HAUTE PRÉCISION                              */
+    /* ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .main-grid {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+      }
+
+      .print-viewport {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 278mm !important;
+        height: 278mm !important;
+        margin: 0 !important;
+        padding: 6mm 8mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-sheet.compact-mode {
+        padding: 4mm 6mm !important;
+        font-size: 8.7pt !important;
+        line-height: 1.3 !important;
+      }
+
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRE SUPÉRIEURE INSTITUTIONNELLE                                  -->
+  <!-- ===================================================================== -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="#ffffff" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 7l7-2 7 2M5 7l-2 6h4l-2-6zm14 0l-2 6h4l-2-6z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">ConcilExpress v3 — Conciliateur de justice</h1>
+            <span class="badge-offline">
+              <span class="dot-green"></span>
+              100% Autonome Hors-Ligne • Zéro Cloud • RGPD
+            </span>
+          </div>
+          <p class="brand-sub">Constats officiels, convocations amiables, dictée vocale locale & signatures manuscrites papier</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-header" onclick="openSettingsModal()">
+          Paramètres Conciliateur
+        </button>
+
+        <button type="button" class="btn-header" onclick="openStatsModal()">
+          Bilan Statistique <span id="stats-badge-count" class="badge-count">0</span>
+        </button>
+
+        <button type="button" class="btn-header btn-header-danger" onclick="openResetModal()">
+          Effacer le dossier
+        </button>
+
+        <button type="button" class="btn-header btn-header-primary" onclick="initiatePrintCheck()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span id="header-print-label">Imprimer les 3 exemplaires officiels</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification toast non-intrusive -->
+  <div id="toast-banner" class="toast-banner no-print hidden">
+    <span id="toast-message"></span>
+    <button type="button" style="background:none;border:none;color:#93c5fd;font-weight:700;" onclick="hideToast()">OK</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. GRILLE PRINCIPALE : SAISIE (4 ONGLETS) & APERÇU A4                 -->
+  <!-- ===================================================================== -->
+  <main class="main-grid">
+
+    <!-- COLONNE DE GAUCHE : FORMULAIRE EN 4 ONGLETS -->
+    <section class="editor-card no-print">
+      <nav class="tabs-nav" aria-label="Navigation des étapes">
+        <button type="button" id="tab-btn-memo" class="tab-btn active" onclick="switchTab('memo')">
+          <span>1. Mémo d'audience</span>
+        </button>
+        <button type="button" id="tab-btn-acte" class="tab-btn" onclick="switchTab('acte')">
+          <span>2. Acte & Parties</span>
+        </button>
+        <button type="button" id="tab-btn-redaction" class="tab-btn" onclick="switchTab('redaction')">
+          <span>3. Rédaction & Clauses</span>
+        </button>
+        <button type="button" id="tab-btn-calc" class="tab-btn" onclick="switchTab('calc')">
+          <span>4. Calculatrices</span>
+        </button>
+      </nav>
+
+      <!-- ================================================================= -->
+      <!-- ONGLET 1 : MÉMO D'AUDIENCE + DICTÉE VOCALE                        -->
+      <!-- ================================================================= -->
+      <div id="tab-panel-memo" class="tab-panel stack-md">
+        <div class="info-callout">
+          <div class="info-callout-title">Prise de notes à la volée (Confidentiel art. 1531 CPC)</div>
+          Notez ou dictez librement les positions pendant les débats (ces notes ne s'impriment pas). Cliquez ensuite sur « Transférer vers le constat ».
+        </div>
+
+        <div>
+          <div class="field-header">
+            <label for="memoDemand" class="field-label">Demande initiale (Demandeur)</label>
+            <button type="button" id="mic-btn-memoDemand" class="btn-mic" onclick="toggleVoiceDictation('memoDemand', this)">
+              <span>🎤 Dicter</span>
+            </button>
+          </div>
+          <textarea id="memoDemand" rows="3" class="form-textarea" oninput="saveDraftOnly()" placeholder="Ex : Restitution dépôt garantie 700 €, reçu 290,21 € le 17/09/2024..."></textarea>
+        </div>
+
+        <div>
+          <div class="field-header">
+            <label for="memoDefense" class="field-label">Position / Contre-proposition (Défendeur)</label>
+            <button type="button" id="mic-btn-memoDefense" class="btn-mic" onclick="toggleVoiceDictation('memoDefense', this)">
+              <span>🎤 Dicter</span>
+            </button>
+          </div>
+          <textarea id="memoDefense" rows="3" class="form-textarea" oninput="saveDraftOnly()" placeholder="Ex : Soutient avoir effectué le solde de tout compte, retient reliquat dernier mois..."></textarea>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="field-header">
+              <label for="memoBlockers" class="field-label">Points de blocage</label>
+              <button type="button" id="mic-btn-memoBlockers" class="btn-mic" onclick="toggleVoiceDictation('memoBlockers', this)">
+                <span>🎤 Dicter</span>
+              </button>
+            </div>
+            <textarea id="memoBlockers" rows="2" class="form-textarea" oninput="saveDraftOnly()" placeholder="Délai contentieux 9-12 mois..."></textarea>
+          </div>
+
+          <div>
+            <div class="field-header">
+              <label for="memoKeyFigures" class="field-label">Chiffres clés & Accord</label>
+              <button type="button" id="mic-btn-memoKeyFigures" class="btn-mic" onclick="toggleVoiceDictation('memoKeyFigures', this)">
+                <span>🎤 Dicter</span>
+              </button>
+            </div>
+            <textarea id="memoKeyFigures" rows="2" class="form-textarea" oninput="saveDraftOnly()" placeholder="1ère offre 400 € -> Accord à 500 €..."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row-between">
+          <button type="button" class="btn-secondary" onclick="loadExampleData()">
+            Charger l'exemple (500 €)
+          </button>
+          <button type="button" class="btn-primary" onclick="transferMemoToAct()">
+            <span>Transférer vers le constat →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ONGLET 2 : CHOIX DE L'ACTE (6 MODÈLES) & PARTIES                  -->
+      <!-- ================================================================= -->
+      <div id="tab-panel-acte" class="tab-panel stack-md hidden">
+        <div>
+          <label class="field-label" style="margin-bottom:8px;text-transform:uppercase;">1. Nature de l'acte officiel à dresser</label>
+          <div class="stack-sm">
+            <label class="act-option" id="opt-accord_total">
+              <input type="radio" name="actType" value="accord_total" checked onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">1. Constat d'accord total</span>
+                <span class="act-option-desc">Art. 129-2 à 131 / 1540 CPC — Règlement complet du différend</span>
+              </div>
+            </label>
+
+            <label class="act-option" id="opt-accord_partiel">
+              <input type="radio" name="actType" value="accord_partiel" onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">2. Constat d'accord partiel</span>
+                <span class="act-option-desc">Précise les points réglés et les points résiduels renvoyés au juge</span>
+              </div>
+            </label>
+
+            <label class="act-option" id="opt-echec">
+              <input type="radio" name="actType" value="echec" onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">3. Constat de non-conciliation / échec</span>
+                <span class="act-option-desc">Justifie le respect de l'obligation préalable de l'article 750-1 CPC</span>
+              </div>
+            </label>
+
+            <label class="act-option" id="opt-carence">
+              <input type="radio" name="actType" value="carence" onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">4. Constat de carence</span>
+                <span class="act-option-desc">Absence d'une partie régulièrement convoquée à la séance</span>
+              </div>
+            </label>
+
+            <label class="act-option" id="opt-accord_homologation">
+              <input type="radio" name="actType" value="accord_homologation" onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">5. Constat d'accord + Requête conjointe d'homologation</span>
+                <span class="act-option-desc">Art. 1565 & 1566 CPC — Génère le formulaire de requête au greffe (force exécutoire)</span>
+              </div>
+            </label>
+
+            <label class="act-option" id="opt-convocation">
+              <input type="radio" name="actType" value="convocation" onchange="handleActTypeChange()">
+              <div>
+                <span class="act-option-title">6. Lettre de convocation amiable à séance de conciliation</span>
+                <span class="act-option-desc">Saisine directe en permanence / mairie / MJD — Rappel art. 750-1 CPC</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Option homologation complémentaire -->
+        <div id="homologation-checkbox-box" class="box-highlight-indigo">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="includeHomologationPage" onchange="updatePreview()" style="margin-top:3px;accent-color:#4338ca;">
+            <span>
+              <strong>Joindre la Requête conjointe aux fins d'homologation par le juge</strong> (génère la page officielle à transmettre au greffe pour conférer force exécutoire).
+            </span>
+          </label>
+        </div>
+
+        <!-- Paramètres spécifiques à la Lettre de Convocation Amiable (Option 2b) -->
+        <div id="convocation-fields-box" class="box-highlight-amber stack-sm hidden">
+          <div style="font-size:11.5px;font-weight:700;color:#78350f;text-transform:uppercase;">
+            Paramètres de la convocation amiable
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="convocationDateTime" class="field-label">Date et heure de la séance prévue</label>
+              <input type="text" id="convocationDateTime" class="form-input" oninput="updatePreview()" placeholder="Jeudi 14 janvier 2027 à 14h30">
+            </div>
+            <div>
+              <label for="conciliatorContact" class="field-label">Contact confirmation (Tél. / Courriel)</label>
+              <input type="text" id="conciliatorContact" class="form-input" oninput="updatePreview()" placeholder="conciliateur.rueil@justice.fr">
+            </div>
+          </div>
+          <div>
+            <label for="convocationDocs" class="field-label">Pièces justificatives à apporter par les parties</label>
+            <textarea id="convocationDocs" rows="2" class="form-textarea" oninput="updatePreview()">Une pièce d'identité en cours de validité, le contrat ou bail concerné, les factures, devis, décomptes et l'ensemble des échanges écrits (courriers, courriels, mises en demeure).</textarea>
+          </div>
+        </div>
+
+        <!-- Métadonnées de séance -->
+        <div class="grid-2 section-divider">
+          <div>
+            <label for="saisineMode" class="field-label">Cadre de la saisine</label>
+            <select id="saisineMode" class="form-select" onchange="updatePreview()">
+              <option value="deleguee">Conciliation déléguée par le juge (audience civile)</option>
+              <option value="conventionnelle">Conciliation conventionnelle (saisine directe / art. 750-1 CPC)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="disputeCategory" class="field-label">Nature du litige (Statistiques)</label>
+            <select id="disputeCategory" class="form-select" onchange="updatePreview()">
+              <option value="Bail d'habitation">Bail d'habitation</option>
+              <option value="Voisinage">Voisinage</option>
+              <option value="Consommation / Vente">Consommation / Vente</option>
+              <option value="Artisanat / Travaux">Artisanat / Travaux</option>
+              <option value="Créance civile">Créance civile</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="permanenceLocation" class="field-label">Lieu de tenue de la séance</label>
+            <select id="permanenceLocation" class="form-select" onchange="updatePreview()"></select>
+          </div>
+
+          <div>
+            <label for="sessionDate" class="field-label">Date de l'acte / séance</label>
+            <input type="text" id="sessionDate" class="form-input" oninput="updatePreview()" placeholder="10 décembre 2026">
+          </div>
+
+          <div style="grid-column: 1 / -1;">
+            <label for="caseRef" class="field-label">Référence dossier / N° RG / N° Conciliation</label>
+            <input type="text" id="caseRef" class="form-input" oninput="updatePreview()" placeholder="Audience civile — Conciliation déléguée n° 4">
+          </div>
+        </div>
+
+        <!-- Demandeurs -->
+        <div class="section-divider">
+          <div class="field-header">
+            <span class="field-label" style="color:var(--primary);text-transform:uppercase;">Partie(s) Demanderesse(s)</span>
+            <button type="button" class="btn-add-party" onclick="addParty('plaintiff')">+ Ajouter un demandeur</button>
+          </div>
+          <div id="plaintiffs-list" class="stack-sm"></div>
+        </div>
+
+        <!-- Défendeurs -->
+        <div class="section-divider">
+          <div class="field-header">
+            <span class="field-label" style="text-transform:uppercase;">Partie(s) Défenderesse(s)</span>
+            <button type="button" class="btn-add-party" onclick="addParty('defendant')">+ Ajouter un défendeur</button>
+          </div>
+          <div id="defendants-list" class="stack-sm"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ONGLET 3 : RÉDACTION, DICTÉE VOCALE & CLAUSES TYPES               -->
+      <!-- ================================================================= -->
+      <div id="tab-panel-redaction" class="tab-panel stack-md hidden">
+        <div>
+          <div class="field-header">
+            <label for="disputeSummary" class="field-label" style="text-transform:uppercase;">1. Exposé succinct du différend</label>
+            <button type="button" id="mic-btn-disputeSummary" class="btn-mic" onclick="toggleVoiceDictation('disputeSummary', this)">
+              <span>🎤 Dicter</span>
+            </button>
+          </div>
+          <textarea id="disputeSummary" rows="5" class="form-textarea" oninput="updatePreview()" placeholder="Exposé objectif des faits et des prétentions respectives des parties..."></textarea>
+        </div>
+
+        <div class="clauses-box">
+          <span class="field-label">Bibliothèque de clauses juridiques prêtes à l'emploi (1 clic) :</span>
+          <div class="clauses-grid">
+            <button type="button" class="btn-clause btn-clause-emerald" onclick="insertLegalClause('solde_tout_compte')">
+              + Solde de tout compte (art. 2044 & 2052 C. civ.)
+            </button>
+            <button type="button" class="btn-clause" onclick="insertLegalClause('depot_garantie_iban')">
+              + Restitution dépôt de garantie + IBAN
+            </button>
+            <button type="button" class="btn-clause" onclick="insertLegalClause('echeancier_decheance')">
+              + Échéancier + Déchéance du terme
+            </button>
+            <button type="button" class="btn-clause" onclick="insertLegalClause('remise_cles')">
+              + Remise des clés / libération lieux
+            </button>
+            <button type="button" class="btn-clause" onclick="insertLegalClause('elagage_voisinage')">
+              + Élagage / Plantations (art. 671 C. civ.)
+            </button>
+            <button type="button" class="btn-clause" onclick="insertLegalClause('reprise_travaux')">
+              + Reprise de travaux / Réserves
+            </button>
+            <button type="button" class="btn-clause btn-clause-amber" onclick="insertLegalClause('non_conciliation_750')">
+              + Mention art. 750-1 CPC (non-conciliation)
+            </button>
+          </div>
+        </div>
+
+        <div id="agreement-terms-wrapper">
+          <div class="field-header">
+            <label for="agreementTerms" class="field-label" style="text-transform:uppercase;">2. Termes précis de l'accord / Constatations</label>
+            <button type="button" id="mic-btn-agreementTerms" class="btn-mic" onclick="toggleVoiceDictation('agreementTerms', this)">
+              <span>🎤 Dicter</span>
+            </button>
+          </div>
+          <textarea id="agreementTerms" rows="8" class="form-textarea" oninput="updatePreview()" placeholder="Engagements précis des parties, montants en chiffres et en lettres, délais et modalités de règlement..."></textarea>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- ONGLET 4 : CALCULATRICES JURIDIQUES INTÉGRÉES                     -->
+      <!-- ================================================================= -->
+      <div id="tab-panel-calc" class="tab-panel stack-md hidden">
+        
+        <!-- 1. Échéancier -->
+        <div class="calc-card">
+          <div class="calc-title">1. Calculateur d'échéancier de paiement</div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Montant total (€)</label>
+              <input type="number" id="calcSchedAmount" value="500" min="1" step="0.01" class="form-input" oninput="computeSchedulePreview()">
+            </div>
+            <div>
+              <label class="field-label">Nb d'échéances</label>
+              <input type="number" id="calcSchedCount" value="2" min="1" max="24" class="form-input" oninput="computeSchedulePreview()">
+            </div>
+            <div>
+              <label class="field-label">1ère échéance</label>
+              <input type="date" id="calcSchedDate" value="2027-01-05" class="form-input" oninput="computeSchedulePreview()">
+            </div>
+            <div>
+              <label class="field-label">Périodicité</label>
+              <select id="calcSchedFreq" class="form-select" onchange="computeSchedulePreview()">
+                <option value="mensuelle">Mensuelle</option>
+                <option value="bimensuelle">Tous les 15 jours</option>
+                <option value="trimestrielle">Trimestrielle</option>
+              </select>
+            </div>
+          </div>
+          <div id="calcSchedResult" class="calc-output"></div>
+          <button type="button" class="btn-calc-insert" onclick="insertScheduleResult()">Insérer l'échéancier dans l'acte</button>
+        </div>
+
+        <!-- 2. Intérêts légaux -->
+        <div class="calc-card">
+          <div class="calc-title">2. Calculateur d'intérêts au taux légal</div>
+          <div class="grid-3">
+            <div>
+              <label class="field-label">Capital dû (€)</label>
+              <input type="number" id="calcIntCapital" value="269.78" min="0" step="0.01" class="form-input" oninput="computeInterestPreview()">
+            </div>
+            <div>
+              <label class="field-label">Taux annuel (%)</label>
+              <input type="number" id="calcIntRate" value="2.75" min="0" step="0.01" class="form-input" oninput="computeInterestPreview()">
+            </div>
+            <div>
+              <label class="field-label">Durée (mois)</label>
+              <input type="number" id="calcIntMonths" value="21" min="1" max="120" class="form-input" oninput="computeInterestPreview()">
+            </div>
+          </div>
+          <div id="calcIntResult" class="calc-output"></div>
+          <button type="button" class="btn-calc-insert" onclick="insertInterestResult()">Insérer les intérêts dans l'acte</button>
+        </div>
+
+        <!-- 3. Loi ALUR -->
+        <div class="calc-card">
+          <div class="calc-title">3. Pénalité dépôt de garantie (Loi ALUR — 10 % / mois)</div>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Loyer hors charges (€)</label>
+              <input type="number" id="calcAlurRent" value="700" min="0" step="0.01" class="form-input" oninput="computeAlurPreview()">
+            </div>
+            <div>
+              <label class="field-label">Mois de retard entamés</label>
+              <input type="number" id="calcAlurMonths" value="21" min="1" max="60" class="form-input" oninput="computeAlurPreview()">
+            </div>
+          </div>
+          <div id="calcAlurResult" class="calc-output"></div>
+          <button type="button" class="btn-calc-insert" onclick="insertAlurResult()">Insérer la pénalité ALUR dans l'acte</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- COLONNE DE DROITE : BARRE REMPLISSAGE A4 & APERÇU DOCUMENT          -->
+    <!-- =================================================================== -->
+    <section id="preview-column">
+      <div class="preview-toolbar no-print">
+        <div class="fill-meter-wrap">
+          <span style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;">Remplissage page A4 :</span>
+          <div class="meter-bar-bg">
+            <div id="a4-meter-bar" class="meter-bar-fill"></div>
+          </div>
+          <span id="a4-meter-text" class="meter-label meter-ok">75 % — Tient sur 1 page A4</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btn-compact-mode" class="btn-compact-toggle" onclick="toggleCompactMode()">
+            <span>Compacter l'interligne (Mode compact A4)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="print-container" class="print-viewport">
+        <!-- Rendu dynamique de la feuille A4 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 1 : CONTRÔLE DE COHÉRENCE AVANT IMPRESSION (OPTION 2a)         -->
+  <!-- ===================================================================== -->
+  <div id="modal-audit" class="modal-backdrop no-print hidden">
+    <div class="modal-dialog">
+      <div class="modal-header modal-header-amber">
+        <h3 class="modal-title">Vérification de cohérence avant impression</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-audit')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:#334155;">
+          Des éléments incomplets ou des champs types à personnaliser ont été détectés dans votre acte :
+        </p>
+        <ul id="audit-issues-list" class="audit-list"></ul>
+        <p style="font-size:12px;color:#64748b;">
+          Vous pouvez corriger ces points avant l'impression officielle ou poursuivre l'impression en l'état.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="proceedToPrint()">Ignorer et imprimer quand même</button>
+        <button type="button" class="btn-primary" onclick="fixAuditIssues()">Corriger maintenant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 2 : PARAMÈTRES CONCILIATEUR                                    -->
+  <!-- ===================================================================== -->
+  <div id="modal-settings" class="modal-backdrop no-print hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Paramètres du Conciliateur de Justice</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-settings')">&times;</button>
+      </div>
+      <div class="modal-body stack-md">
+        <p style="font-size:12px;color:#475569;">
+          Informations sauvegardées localement dans ce navigateur pour pré-remplir vos actes et convocations.
+        </p>
+        <div>
+          <label class="field-label">Nom et qualité du / des Conciliateur(s)</label>
+          <input type="text" id="setConciliatorName" class="form-input" placeholder="Mme Lara [Nom] & M. Thierry Descheemaeker">
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label">Cour d'appel</label>
+            <input type="text" id="setAppealCourt" class="form-input" placeholder="Cour d'appel de Versailles">
+          </div>
+          <div>
+            <label class="field-label">Tribunal judiciaire</label>
+            <input type="text" id="setTribunal" class="form-input" placeholder="Tribunal Judiciaire de Nanterre">
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Lieux habituels de permanence (un par ligne)</label>
+          <textarea id="setLocations" rows="4" class="form-textarea"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-settings')">Annuler</button>
+        <button type="button" class="btn-primary" onclick="saveSettings()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 3 : BILAN STATISTIQUE ANONYMISÉ & EXPORT CSV                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-stats" class="modal-backdrop no-print hidden">
+    <div class="modal-dialog modal-dialog-lg">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title">Bilan Statistique Anonymisé</h3>
+          <p style="font-size:11px;color:#94a3b8;">Zéro donnée nominative • Pour rapport de stage ou rapport d'activité</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-stats')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="stats-summary-content"></div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn-link-danger" onclick="clearAllStats()">Réinitialiser le compteur</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-primary" style="background:#047857;" onclick="exportStatsCSV()">Exporter CSV (Excel)</button>
+          <button type="button" class="btn-secondary" onclick="closeModal('modal-stats')">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALE 4 : CLÔTURE ET EFFACEMENT RGPD                                 -->
+  <!-- ===================================================================== -->
+  <div id="modal-reset" class="modal-backdrop no-print hidden">
+    <div class="modal-dialog">
+      <div class="modal-header modal-header-rose">
+        <h3 class="modal-title">Clôturer et effacer le dossier nominatif</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-reset')">&times;</button>
+      </div>
+      <div class="modal-body stack-md">
+        <p style="font-size:12.5px;color:#334155;">
+          Toutes les données nominatives des parties seront immédiatement supprimées de ce navigateur conformément au RGPD.
+        </p>
+        <div style="padding:12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;">
+          <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12px;color:#064e3b;">
+            <input type="checkbox" id="incrementStatBeforeReset" checked style="margin-top:2px;accent-color:#047857;">
+            <span>
+              Comptabiliser ce dossier dans mon <strong>Bilan Statistique Anonyme</strong> (date, lieu, nature du litige, issue) avant d'effacer les noms.
+            </span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" onclick="closeModal('modal-reset')">Annuler</button>
+        <button type="button" class="btn-primary" style="background:#be123c;" onclick="confirmResetCase()">Effacer le dossier maintenant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. LOGIQUE JAVASCRIPT COMPLÈTE (100% AUTONOME HORS-LIGNE)             -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_DRAFT_KEY = 'concilexpress_v3_draft';
+    const STORAGE_SETTINGS_KEY = 'concilexpress_v3_settings';
+    const STORAGE_STATS_KEY = 'concilexpress_v3_stats';
+
+    const DEFAULT_SETTINGS = {
+      conciliatorName: 'Mme Lara [Nom] & M. Thierry Descheemaeker',
+      appealCourt: "Cour d'appel de Versailles",
+      tribunal: 'Tribunal Judiciaire de Nanterre',
+      locations: [
+        'Tribunal Judiciaire de Nanterre - Audience civile',
+        'Mairie de Rueil-Malmaison',
+        'Maison de Justice et du Droit'
+      ]
+    };
+
+    // Dossier exemple fidèle à la séance du 10 décembre 2026 (dépôt de garantie réglé à 500 €)
+    const EXAMPLE_CASE = {
+      memoDemand: "Restitution dépôt de garantie initial de 700,00 € suite au départ des lieux en avril 2024. Versement partiel de 290,21 € reçu le 17/09/2024 au lieu de juin 2024. Réclame le solde (410,00 € / 269,78 €), intérêts légaux 2,75 % (base 2025 sur 21 mois) et 2 000 € de dommages-intérêts pour préjudice moral (relances pendant 2 ans).",
+      memoDefense: "Soutient avoir procédé à la restitution due, estimant les retenues légitimes pour solde de tout compte (arriéré partiel du dernier mois de loyer mars-avril + régularisation provisions sur charges passées de 80 € à 220 € liées au chauffage central).",
+      memoBlockers: "Écart important entre demande indemnitaire (2 000 €) et principal (269,78 €). Rappel du délai contentieux (9 mois à 1 an) et nécessité d'assignation en cas d'échec.",
+      memoKeyFigures: "Première proposition du défendeur à 400 € -> Accord amiable transactionnel trouvé à 500 € pour solde de tout compte.",
+      actType: 'accord_total',
+      includeHomologationPage: false,
+      compactMode: false,
+      saisineMode: 'deleguee',
+      disputeCategory: "Bail d'habitation",
+      permanenceLocation: 'Tribunal Judiciaire de Nanterre - Audience civile',
+      sessionDate: '10 décembre 2026',
+      caseRef: 'Audience civile — Conciliation déléguée n° 4',
+      convocationDateTime: 'Jeudi 14 janvier 2027 à 14h30',
+      conciliatorContact: 'conciliateur.rueil@justice.fr',
+      convocationDocs: "Une pièce d'identité en cours de validité, le contrat de bail, l'état des lieux de sortie, les quittances/décomptes et l'ensemble des échanges écrits.",
+      plaintiffs: [
+        {
+          id: 'p1',
+          type: 'physique',
+          title: 'Madame',
+          name: 'DUPONT Claire',
+          siret: '',
+          address: '14 rue de la République, 92500 Rueil-Malmaison',
+          quality: "Comparante en personne (conseillée par l'ADIL)"
+        }
+      ],
+      defendants: [
+        {
+          id: 'd1',
+          type: 'physique',
+          title: 'Monsieur',
+          name: 'MARTIN Jean-Pierre',
+          siret: '',
+          address: '8 avenue Paul Doumer, 92500 Rueil-Malmaison',
+          quality: 'Comparant en personne'
+        }
+      ],
+      disputeSummary: "Par requête déposée au greffe (formulaire CERFA), la demanderesse sollicite la restitution du solde de son dépôt de garantie (versé à hauteur de 700,00 €) consécutive à son congé et à la libération des lieux intervenue en avril 2024. Un remboursement partiel de 290,21 € ayant été effectué le 17 septembre 2024, la demanderesse réclame le paiement du solde principal (410,00 € / 269,78 € selon décompte), les intérêts au taux légal (2,75 % annuel sur la base 2025 sur 21 mois) ainsi qu'une indemnisation de 2 000,00 € au titre du préjudice moral.\nLe défendeur oppose l'existence d'un solde de tout compte justifié par un reliquat de loyer de la dernière période d'occupation (mars-avril 2024) et une régularisation de provisions sur charges (chauffage collectif).",
+      agreementTerms: "Après échanges et rapprochement des points de vue sous l'égide du conciliateur de justice, les parties conviennent amiablement ce qui suit :\n\n1. À titre transactionnel, forfaitaire et définitif, Monsieur MARTIN Jean-Pierre s'engage à verser à Madame DUPONT Claire la somme globale de 500,00 € (cinq cents euros) en règlement intégral du solde du dépôt de garantie, des intérêts et de toute indemnité accessoire.\n\n2. Ce règlement interviendra par virement bancaire au plus tard dans un délai de quinze (15) jours à compter de la signature des présentes.\n\n3. Sous réserve de la parfaite exécution du présent accord, les parties déclarent être intégralement remplies de leurs droits respectifs au titre du bail ayant pris fin en avril 2024 et renoncent irrévocablement à toute instance ou action présente ou future relative à ce différend, conformément aux articles 2044 et 2052 du Code civil (accord valant solde de tout compte)."
+    };
+
+    const CLAUSE_LIBRARY = {
+      solde_tout_compte: "Sous réserve de la parfaite exécution des engagements ci-dessus, les parties se déclarent intégralement remplies de leurs droits respectifs et renoncent irrévocablement à toute instance ou action judiciaire présente ou future ayant trait au même différend, conformément aux dispositions des articles 2044 et 2052 du Code civil (accord valant solde de tout compte).",
+      depot_garantie_iban: "En règlement définitif du dépôt de garantie (article 22 de la loi n° 89-462 du 6 juillet 1989), le bailleur s'engage à verser au locataire sortant la somme de [MONTANT] € au plus tard le [DATE], par virement bancaire sur le compte IBAN suivant : FR76 ____ ____ ____ ____ ____ ___.",
+      echeancier_decheance: "Le règlement de la somme de [MONTANT] € s'effectuera en [NOMBRE] mensualités égales de [MENSUALITÉ] € chacune, payables le [JOUR] de chaque mois à compter du [DATE]. À défaut de paiement d'une seule échéance à son terme, et huit (8) jours après une mise en demeure restée infructueuse, la totalité du solde restant dû deviendra immédiatement et de plein droit exigible (clause de déchéance du terme).",
+      remise_cles: "Les parties conviennent que la restitution officielle des clés et l'établissement de l'état des lieux de sortie contradictoire interviendront sur place le [DATE] à [HEURE], emportant libération définitive des locaux loués.",
+      elagage_voisinage: "Conformément aux articles 671 et 673 du Code civil, la partie défenderesse s'engage à faire procéder à l'élagage et à la réduction des plantations situées en limite séparative afin qu'elles n'excèdent pas la hauteur légale de deux (2) mètres et n'empiètent plus sur le fonds voisin, au plus tard le [DATE].",
+      reprise_travaux: "L'entreprise s'engage à intervenir à ses frais exclusifs au domicile du demandeur au plus tard le [DATE] afin de reprendre intégralement les désordres constatés ([DÉTAIL DES TRAVAUX]), avec établissement d'un procès-verbal de réception contradictoire à l'issue de l'intervention.",
+      non_conciliation_750: "Les parties ayant été entendues séparément puis confrontées en leurs explications, aucun accord amiable total ou partiel n'a pu être dégagé. En conséquence, il est dressé le présent constat de non-conciliation en application de l'article 750-1 du Code de procédure civile, permettant à la partie la plus diligente de saisir la juridiction compétente."
+    };
+
+    let currentDraft = null;
+    let currentSettings = null;
+    let statsHistory = [];
+    let firstAuditIssueTarget = null;
+
+    // =========================================================================
+    // 1. INITIALISATION & NAVIGATION ONGLETS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      loadStats();
+      loadDraft();
+      renderLocationOptions();
+      renderPartiesLists();
+      populateFormFromDraft();
+      computeSchedulePreview();
+      computeInterestPreview();
+      computeAlurPreview();
+      updatePreview(false);
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(`tab-panel-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-btn-${tabName}`).classList.add('active');
+    }
+
+    // =========================================================================
+    // 2. SAISIE VOCALE NATIVE NAVIGATEUR (WEB SPEECH API - 100% LOCALE)
+    // =========================================================================
+    let activeRecognition = null;
+    let activeMicButton = null;
+
+    function toggleVoiceDictation(targetTextareaId, btnElement) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("La dictée vocale n'est pas prise en charge par ce navigateur. Utilisez Safari, Chrome ou Edge, ou saisissez au clavier.");
+        return;
+      }
+
+      // Si une écoute est déjà en cours, on l'arrête
+      if (activeRecognition) {
+        const wasSameButton = (activeMicButton === btnElement);
+        stopActiveDictation();
+        if (wasSameButton) return;
+      }
+
+      const textarea = document.getElementById(targetTextareaId);
+      if (!textarea) return;
+
+      const recognition = new SpeechRec();
+      recognition.lang = 'fr-FR';
+      recognition.continuous = true;
+      recognition.interimResults = false;
+
+      activeRecognition = recognition;
+      activeMicButton = btnElement;
+
+      btnElement.classList.add('recording');
+      btnElement.innerHTML = '<span>⏹ Arrêter</span>';
+      showToast("Dictée vocale activée (fr-FR) — Parlez distinctement...");
+
+      recognition.onresult = (event) => {
+        let transcriptChunk = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            transcriptChunk += event.results[i][0].transcript;
+          }
+        }
+        if (transcriptChunk.trim()) {
+          const clean = transcriptChunk.trim();
+          const current = textarea.value.trim();
+          const formatted = clean.charAt(0).toUpperCase() + clean.slice(1);
+          textarea.value = current ? `${current} ${formatted}` : formatted;
+          textarea.dispatchEvent(new Event('input'));
+        }
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          showToast("Accès au microphone refusé. Autorisez le micro dans les réglages du navigateur.");
+        } else if (event.error !== 'aborted') {
+          showToast("Interruption de la reconnaissance vocale (" + event.error + ").");
+        }
+        stopActiveDictation();
+      };
+
+      recognition.onend = () => {
+        stopActiveDictation();
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {
+        stopActiveDictation();
+      }
+    }
+
+    function stopActiveDictation() {
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (e) {}
+        activeRecognition = null;
+      }
+      if (activeMicButton) {
+        activeMicButton.classList.remove('recording');
+        activeMicButton.innerHTML = '<span>🎤 Dicter</span>';
+        activeMicButton = null;
+      }
+    }
+
+    // =========================================================================
+    // 3. PARAMÈTRES CONCILIATEUR & BROUILLON LOCAL
+    // =========================================================================
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+        currentSettings = raw ? { ...DEFAULT_SETTINGS, ...JSON.parse(raw) } : { ...DEFAULT_SETTINGS };
+      } catch (e) {
+        currentSettings = { ...DEFAULT_SETTINGS };
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setConciliatorName').value = currentSettings.conciliatorName;
+      document.getElementById('setAppealCourt').value = currentSettings.appealCourt;
+      document.getElementById('setTribunal').value = currentSettings.tribunal;
+      document.getElementById('setLocations').value = currentSettings.locations.join('\n');
+      document.getElementById('modal-settings').classList.remove('hidden');
+    }
+
+    function saveSettings() {
+      const locs = document.getElementById('setLocations').value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      currentSettings = {
+        conciliatorName: document.getElementById('setConciliatorName').value.trim() || DEFAULT_SETTINGS.conciliatorName,
+        appealCourt: document.getElementById('setAppealCourt').value.trim() || DEFAULT_SETTINGS.appealCourt,
+        tribunal: document.getElementById('setTribunal').value.trim() || DEFAULT_SETTINGS.tribunal,
+        locations: locs.length ? locs : DEFAULT_SETTINGS.locations
+      };
+
+      localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(currentSettings));
+      renderLocationOptions();
+      updatePreview();
+      closeModal('modal-settings');
+      showToast("Paramètres du conciliateur enregistrés localement.");
+    }
+
+    function renderLocationOptions() {
+      const select = document.getElementById('permanenceLocation');
+      const currentVal = currentDraft ? currentDraft.permanenceLocation : '';
+      select.innerHTML = currentSettings.locations
+        .map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`)
+        .join('');
+
+      if (currentVal && currentSettings.locations.includes(currentVal)) {
+        select.value = currentVal;
+      } else if (currentSettings.locations.length > 0) {
+        select.value = currentSettings.locations[0];
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFT_KEY);
+        currentDraft = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(EXAMPLE_CASE));
+      } catch (e) {
+        currentDraft = JSON.parse(JSON.stringify(EXAMPLE_CASE));
+      }
+    }
+
+    function loadExampleData() {
+      currentDraft = JSON.parse(JSON.stringify(EXAMPLE_CASE));
+      renderLocationOptions();
+      renderPartiesLists();
+      populateFormFromDraft();
+      updatePreview();
+      showToast("Dossier exemple (Dépôt de garantie 500 €) chargé.");
+    }
+
+    function populateFormFromDraft() {
+      document.getElementById('memoDemand').value = currentDraft.memoDemand || '';
+      document.getElementById('memoDefense').value = currentDraft.memoDefense || '';
+      document.getElementById('memoBlockers').value = currentDraft.memoBlockers || '';
+      document.getElementById('memoKeyFigures').value = currentDraft.memoKeyFigures || '';
+
+      const actVal = currentDraft.actType || 'accord_total';
+      const radio = document.querySelector(`input[name="actType"][value="${actVal}"]`);
+      if (radio) radio.checked = true;
+
+      document.getElementById('includeHomologationPage').checked = Boolean(currentDraft.includeHomologationPage || actVal === 'accord_homologation');
+      document.getElementById('saisineMode').value = currentDraft.saisineMode || 'deleguee';
+      document.getElementById('disputeCategory').value = currentDraft.disputeCategory || "Bail d'habitation";
+      if (currentDraft.permanenceLocation) {
+        document.getElementById('permanenceLocation').value = currentDraft.permanenceLocation;
+      }
+      document.getElementById('sessionDate').value = currentDraft.sessionDate || '';
+      document.getElementById('caseRef').value = currentDraft.caseRef || '';
+
+      document.getElementById('convocationDateTime').value = currentDraft.convocationDateTime || '';
+      document.getElementById('conciliatorContact').value = currentDraft.conciliatorContact || '';
+      document.getElementById('convocationDocs').value = currentDraft.convocationDocs || '';
+
+      document.getElementById('disputeSummary').value = currentDraft.disputeSummary || '';
+      document.getElementById('agreementTerms').value = currentDraft.agreementTerms || '';
+
+      syncCompactButtonUI();
+      syncActSpecificPanels();
+    }
+
+    function saveDraftOnly() {
+      syncDraftFromInputs();
+      localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(currentDraft));
+    }
+
+    function syncDraftFromInputs() {
+      const checkedAct = document.querySelector('input[name="actType"]:checked');
+      currentDraft.memoDemand = document.getElementById('memoDemand').value;
+      currentDraft.memoDefense = document.getElementById('memoDefense').value;
+      currentDraft.memoBlockers = document.getElementById('memoBlockers').value;
+      currentDraft.memoKeyFigures = document.getElementById('memoKeyFigures').value;
+
+      currentDraft.actType = checkedAct ? checkedAct.value : 'accord_total';
+      currentDraft.includeHomologationPage = document.getElementById('includeHomologationPage').checked;
+      currentDraft.saisineMode = document.getElementById('saisineMode').value;
+      currentDraft.disputeCategory = document.getElementById('disputeCategory').value;
+      currentDraft.permanenceLocation = document.getElementById('permanenceLocation').value;
+      currentDraft.sessionDate = document.getElementById('sessionDate').value;
+      currentDraft.caseRef = document.getElementById('caseRef').value;
+
+      currentDraft.convocationDateTime = document.getElementById('convocationDateTime').value;
+      currentDraft.conciliatorContact = document.getElementById('conciliatorContact').value;
+      currentDraft.convocationDocs = document.getElementById('convocationDocs').value;
+
+      currentDraft.disputeSummary = document.getElementById('disputeSummary').value;
+      currentDraft.agreementTerms = document.getElementById('agreementTerms').value;
+    }
+
+    function handleActTypeChange() {
+      const checkedAct = document.querySelector('input[name="actType"]:checked');
+      const val = checkedAct ? checkedAct.value : 'accord_total';
+      if (val === 'accord_homologation') {
+        document.getElementById('includeHomologationPage').checked = true;
+      }
+      if (val === 'convocation') {
+        document.getElementById('saisineMode').value = 'conventionnelle';
+      }
+      syncActSpecificPanels();
+      updatePreview();
+    }
+
+    function syncActSpecificPanels() {
+      const checkedAct = document.querySelector('input[name="actType"]:checked');
+      const val = checkedAct ? checkedAct.value : 'accord_total';
+
+      document.querySelectorAll('.act-option').forEach(el => el.classList.remove('selected'));
+      const activeOpt = document.getElementById(`opt-${val}`);
+      if (activeOpt) activeOpt.classList.add('selected');
+
+      const isAgreement = (val === 'accord_total' || val === 'accord_partiel' || val === 'accord_homologation');
+      const isConvocation = (val === 'convocation');
+
+      document.getElementById('homologation-checkbox-box').style.display = isAgreement ? 'block' : 'none';
+      document.getElementById('convocation-fields-box').classList.toggle('hidden', !isConvocation);
+      document.getElementById('agreement-terms-wrapper').classList.toggle('hidden', isConvocation);
+
+      const headerBtnLabel = document.getElementById('header-print-label');
+      headerBtnLabel.textContent = isConvocation
+        ? "Imprimer la convocation (2 exemplaires)"
+        : "Imprimer les 3 exemplaires officiels";
+    }
+
+    function transferMemoToAct() {
+      saveDraftOnly();
+      const partsSummary = [];
+      if (currentDraft.memoDemand.trim()) {
+        partsSummary.push(`La partie demanderesse expose : ${currentDraft.memoDemand.trim()}`);
+      }
+      if (currentDraft.memoDefense.trim()) {
+        partsSummary.push(`La partie défenderesse fait valoir : ${currentDraft.memoDefense.trim()}`);
+      }
+      if (partsSummary.length > 0) {
+        document.getElementById('disputeSummary').value = partsSummary.join('\n');
+      }
+
+      if (currentDraft.memoKeyFigures.trim()) {
+        const currentTerms = document.getElementById('agreementTerms').value.trim();
+        const transferredNote = `À l'issue des échanges sous l'égide du conciliateur de justice, les parties conviennent amiablement ce qui suit :\n\n1. ${currentDraft.memoKeyFigures.trim()}`;
+        document.getElementById('agreementTerms').value = currentTerms
+          ? `${currentTerms}\n\n${transferredNote}`
+          : transferredNote;
+      }
+
+      updatePreview();
+      switchTab('redaction');
+      showToast("Notes d'audience transférées vers l'acte officiel.");
+    }
+
+    // =========================================================================
+    // 4. GESTION DES PARTIES MULTIPLES
+    // =========================================================================
+    function renderPartiesLists() {
+      renderRoleList('plaintiff', 'plaintiffs-list', currentDraft.plaintiffs);
+      renderRoleList('defendant', 'defendants-list', currentDraft.defendants);
+    }
+
+    function renderRoleList(role, containerId, list) {
+      const container = document.getElementById(containerId);
+      const roleLabel = role === 'plaintiff' ? 'Demandeur' : 'Défendeur';
+
+      container.innerHTML = list.map((party, idx) => {
+        const isMoral = party.type === 'morale';
+        return `
+          <div class="party-card">
+            <div class="party-card-header">
+              <span>${roleLabel} n° ${idx + 1}</span>
+              ${list.length > 1 ? `<button type="button" class="btn-link-danger" onclick="removeParty('${role}', ${idx})">Supprimer</button>` : ''}
+            </div>
+
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div>
+                <label class="field-label" style="font-size:11px;">Statut</label>
+                <select class="form-select" onchange="updatePartyField('${role}', ${idx}, 'type', this.value)">
+                  <option value="physique" ${!isMoral ? 'selected' : ''}>Personne physique</option>
+                  <option value="morale" ${isMoral ? 'selected' : ''}>Personne morale / Société</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" style="font-size:11px;">${isMoral ? 'Forme sociale' : 'Civilité'}</label>
+                <select class="form-select" onchange="updatePartyField('${role}', ${idx}, 'title', this.value)">
+                  ${isMoral ? `
+                    <option value="La société" ${party.title === 'La société' ? 'selected' : ''}>La société</option>
+                    <option value="L'association" ${party.title === "L'association" ? 'selected' : ''}>L'association</option>
+                    <option value="Le syndicat des copropriétaires" ${party.title === 'Le syndicat des copropriétaires' ? 'selected' : ''}>Syndicat des copropriétaires</option>
+                  ` : `
+                    <option value="Madame" ${party.title === 'Madame' ? 'selected' : ''}>Madame</option>
+                    <option value="Monsieur" ${party.title === 'Monsieur' ? 'selected' : ''}>Monsieur</option>
+                  `}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div>
+                <label class="field-label" style="font-size:11px;">${isMoral ? 'Raison sociale' : 'Nom et Prénom'}</label>
+                <input type="text" class="form-input" value="${escapeHtml(party.name)}" oninput="updatePartyField('${role}', ${idx}, 'name', this.value)" placeholder="${isMoral ? 'SARL EXEMPLE' : 'NOM Prénom'}">
+              </div>
+              <div>
+                <label class="field-label" style="font-size:11px;">Présence / Qualité</label>
+                <input type="text" class="form-input" value="${escapeHtml(party.quality)}" oninput="updatePartyField('${role}', ${idx}, 'quality', this.value)" placeholder="Comparant en personne">
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" style="font-size:11px;">${isMoral ? 'Siège social (et N° RCS)' : 'Adresse postale complète'}</label>
+              <input type="text" class="form-input" value="${escapeHtml(party.address)}" oninput="updatePartyField('${role}', ${idx}, 'address', this.value)" placeholder="Numéro, rue, code postal, ville">
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addParty(role) {
+      const list = role === 'plaintiff' ? currentDraft.plaintiffs : currentDraft.defendants;
+      list.push({
+        id: `${role}_${Date.now()}`,
+        type: 'physique',
+        title: role === 'plaintiff' ? 'Madame' : 'Monsieur',
+        name: '',
+        siret: '',
+        address: '',
+        quality: 'Comparant(e) en personne'
+      });
+      renderPartiesLists();
+      updatePreview();
+    }
+
+    function removeParty(role, index) {
+      const list = role === 'plaintiff' ? currentDraft.plaintiffs : currentDraft.defendants;
+      if (list.length <= 1) return;
+      list.splice(index, 1);
+      renderPartiesLists();
+      updatePreview();
+    }
+
+    function updatePartyField(role, index, field, value) {
+      const list = role === 'plaintiff' ? currentDraft.plaintiffs : currentDraft.defendants;
+      list[index][field] = value;
+      if (field === 'type') {
+        list[index].title = value === 'morale' ? 'La société' : (role === 'plaintiff' ? 'Madame' : 'Monsieur');
+        renderPartiesLists();
+      }
+      updatePreview();
+    }
+
+    // =========================================================================
+    // 5. CLAUSES JURIDIQUES & CALCULATRICES
+    // =========================================================================
+    function insertLegalClause(key) {
+      const text = CLAUSE_LIBRARY[key];
+      if (!text) return;
+      appendToAgreementTerms(text);
+      showToast("Clause juridique insérée dans l'acte.");
+    }
+
+    function appendToAgreementTerms(snippet) {
+      const textarea = document.getElementById('agreementTerms');
+      const current = textarea.value.trim();
+      textarea.value = current ? `${current}\n\n${snippet}` : snippet;
+      updatePreview();
+    }
+
+    function buildScheduleData() {
+      const amount = parseFloat(document.getElementById('calcSchedAmount').value);
+      const count = parseInt(document.getElementById('calcSchedCount').value, 10);
+      const dateStr = document.getElementById('calcSchedDate').value;
+      const freq = document.getElementById('calcSchedFreq').value;
+
+      if (isNaN(amount) || amount <= 0 || isNaN(count) || count < 1 || count > 24 || !dateStr) {
+        return null;
+      }
+
+      const start = new Date(dateStr + 'T12:00:00');
+      const basePart = Math.floor((amount / count) * 100) / 100;
+      const lines = [];
+      let sum = 0;
+
+      for (let i = 0; i < count; i++) {
+        const d = new Date(start);
+        if (freq === 'mensuelle') d.setMonth(start.getMonth() + i);
+        else if (freq === 'bimensuelle') d.setDate(start.getDate() + i * 15);
+        else if (freq === 'trimestrielle') d.setMonth(start.getMonth() + i * 3);
+
+        const dateLabel = d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+        let val = basePart;
+        if (i === count - 1) val = Math.round((amount - sum) * 100) / 100;
+        sum = Math.round((sum + val) * 100) / 100;
+
+        lines.push(`- Échéance n° ${i + 1} au ${dateLabel} : ${val.toFixed(2).replace('.', ',')} €`);
+      }
+      return { amount, count, freq, lines };
+    }
+
+    function computeSchedulePreview() {
+      const res = buildScheduleData();
+      const box = document.getElementById('calcSchedResult');
+      if (!res) {
+        box.textContent = "Renseignez un montant, un nombre d'échéances et une date valides.";
+        return;
+      }
+      box.innerHTML = res.lines.map(l => escapeHtml(l)).join('<br>');
+    }
+
+    function insertScheduleResult() {
+      const res = buildScheduleData();
+      if (!res) return;
+      const clause = `Le règlement de la somme totale de ${res.amount.toFixed(2).replace('.', ',')} € s'effectuera selon l'échéancier suivant (${res.count} échéance${res.count > 1 ? 's' : ''}, périodicité ${res.freq}) :\n${res.lines.join('\n')}\nÀ défaut de paiement d'une seule échéance à son terme, et huit (8) jours après une mise en demeure restée infructueuse, l'intégralité du solde restant dû deviendra immédiatement exigible.`;
+      appendToAgreementTerms(clause);
+      switchTab('redaction');
+      showToast("Échéancier inséré dans l'acte.");
+    }
+
+    function computeInterestPreview() {
+      const cap = parseFloat(document.getElementById('calcIntCapital').value);
+      const rate = parseFloat(document.getElementById('calcIntRate').value);
+      const months = parseInt(document.getElementById('calcIntMonths').value, 10);
+      const box = document.getElementById('calcIntResult');
+
+      if (isNaN(cap) || cap < 0 || isNaN(rate) || rate < 0 || isNaN(months) || months < 0) {
+        box.textContent = "Paramètres invalides.";
+        return null;
+      }
+
+      const interest = Math.round(cap * (rate / 100) * (months / 12) * 100) / 100;
+      const total = Math.round((cap + interest) * 100) / 100;
+      box.innerHTML = `Intérêts : <strong>${interest.toFixed(2).replace('.', ',')} €</strong> (${months} mois à ${rate.toFixed(2).replace('.', ',')} %) — Total : <strong>${total.toFixed(2).replace('.', ',')} €</strong>`;
+      return { cap, rate, months, interest, total };
+    }
+
+    function insertInterestResult() {
+      const res = computeInterestPreview();
+      if (!res) return;
+      const clause = `Les intérêts au taux légal de ${res.rate.toFixed(2).replace('.', ',')} % annuel appliqués sur le principal de ${res.cap.toFixed(2).replace('.', ',')} € pendant ${res.months} mois s'élèvent à ${res.interest.toFixed(2).replace('.', ',')} €, soit un total de ${res.total.toFixed(2).replace('.', ',')} € en principal et intérêts.`;
+      appendToAgreementTerms(clause);
+      switchTab('redaction');
+      showToast("Calcul d'intérêts légaux inséré.");
+    }
+
+    function computeAlurPreview() {
+      const rent = parseFloat(document.getElementById('calcAlurRent').value);
+      const months = parseInt(document.getElementById('calcAlurMonths').value, 10);
+      const box = document.getElementById('calcAlurResult');
+
+      if (isNaN(rent) || rent < 0 || isNaN(months) || months < 0) {
+        box.textContent = "Paramètres invalides.";
+        return null;
+      }
+
+      const monthlyPenalty = Math.round(rent * 0.10 * 100) / 100;
+      const totalPenalty = Math.round(monthlyPenalty * months * 100) / 100;
+      box.innerHTML = `Majoration (art. 22 loi du 6 juillet 1989) : <strong>${monthlyPenalty.toFixed(2).replace('.', ',')} € / mois</strong> × ${months} mois = <strong>${totalPenalty.toFixed(2).replace('.', ',')} €</strong>`;
+      return { rent, months, monthlyPenalty, totalPenalty };
+    }
+
+    function insertAlurResult() {
+      const res = computeAlurPreview();
+      if (!res) return;
+      const clause = `En application de l'article 22 de la loi n° 89-462 du 6 juillet 1989 (majoration de 10 % du loyer mensuel hors charges de ${res.rent.toFixed(2).replace('.', ',')} € par mois de retard entamé), la pénalité légale sur ${res.months} mois s'élève à ${res.totalPenalty.toFixed(2).replace('.', ',')} €.`;
+      appendToAgreementTerms(clause);
+      switchTab('redaction');
+      showToast("Calcul loi ALUR inséré.");
+    }
+
+    // =========================================================================
+    // 6. RENDU OFFICIEL A4 (CONSTATS, HOMOLOGATION & CONVOCATION AMIABLE)
+    // =========================================================================
+    function toggleCompactMode() {
+      currentDraft.compactMode = !currentDraft.compactMode;
+      syncCompactButtonUI();
+      updatePreview();
+    }
+
+    function syncCompactButtonUI() {
+      const btn = document.getElementById('btn-compact-mode');
+      if (currentDraft.compactMode) {
+        btn.classList.add('active');
+        btn.innerHTML = '<span>✓ Mode compact A4 activé</span>';
+      } else {
+        btn.classList.remove('active');
+        btn.innerHTML = '<span>Compacter l\'interligne (Mode compact A4)</span>';
+      }
+    }
+
+    function formatPartyIdentity(p) {
+      const nameStr = `${escapeHtml(p.title)} ${escapeHtml(p.name || '________________________')}`;
+      const addrLabel = p.type === 'morale' ? 'Siège social' : 'Demeurant';
+      return `
+        <div style="margin-bottom:5px;">
+          <p style="font-weight:700;color:#020617;font-size:8.8pt;">${nameStr}</p>
+          <p style="color:#334155;font-size:8.2pt;">${addrLabel} : ${escapeHtml(p.address || '________________________')}</p>
+          <p style="color:#475569;font-size:7.8pt;font-style:italic;">${escapeHtml(p.quality || 'Comparant(e) en personne')}</p>
+        </div>
+      `;
+    }
+
+    // Génération de la Lettre de convocation amiable (Option 2b)
+    function buildConvocationSheetHTML(copyBadgeText) {
+      const d = currentDraft;
+      const s = currentSettings;
+      const compactClass = d.compactMode ? 'compact-mode' : '';
+
+      const plaintiffsNames = d.plaintiffs.map(p => `${escapeHtml(p.title)} ${escapeHtml(p.name || '________')}`).join(', ');
+      const defendantsBlock = d.defendants.map(p => `
+        <div style="margin-bottom:6px;">
+          <p style="font-weight:700;font-size:9.5pt;">${escapeHtml(p.title)} ${escapeHtml(p.name || '________________________')}</p>
+          <p style="font-size:8.8pt;color:#334155;">${escapeHtml(p.address || 'Adresse postale à renseigner')}</p>
+        </div>
+      `).join('');
+
+      return `
+        <article class="a4-sheet ${compactClass}">
+          <div>
+            <!-- En-tête République Française -->
+            <div class="doc-header">
+              <div style="font-size:8.2pt;line-height:1.35;">
+                <p class="doc-rf">République Française</p>
+                <p class="doc-motto">Liberté • Égalité • Fraternité</p>
+                <p style="font-weight:700;text-transform:uppercase;">${escapeHtml(s.appealCourt)}</p>
+                <p style="font-weight:600;">${escapeHtml(s.tribunal)}</p>
+                <p>Permanence : ${escapeHtml(d.permanenceLocation)}</p>
+              </div>
+              <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;">
+                <span class="doc-copy-badge">${escapeHtml(copyBadgeText)}</span>
+                <p style="font-size:8.3pt;margin-top:6px;">Fait le : <strong>${escapeHtml(d.sessionDate || '____/____/2026')}</strong></p>
+                <p style="font-size:7.8pt;color:#475569;">Réf. dossier : ${escapeHtml(d.caseRef || 'Non renseignée')}</p>
+              </div>
+            </div>
+
+            <!-- Destinataire encadré à droite -->
+            <div style="display:flex;justify-content:flex-end;margin-bottom:14px;">
+              <div style="width:52%;border:1px solid #94a3b8;padding:9px 12px;background:#f8fafc;">
+                <p style="font-size:7.5pt;text-transform:uppercase;color:#64748b;font-weight:700;margin-bottom:4px;">Destinataire(s) :</p>
+                ${defendantsBlock}
+              </div>
+            </div>
+
+            <!-- Objet officiel -->
+            <div class="doc-title-box">
+              <h2>CONVOCATION À UNE TENTATIVE DE CONCILIATION AMIABLE</h2>
+              <p>Articles 1536 à 1541 et article 750-1 du Code de procédure civile</p>
+            </div>
+
+            <!-- Corps du courrier -->
+            <div class="doc-text-justify" style="font-size:9.3pt;line-height:1.5;">
+              <p style="margin-bottom:8px;">Madame, Monsieur,</p>
+
+              <p style="margin-bottom:8px;">
+                En ma qualité de <strong>Conciliateur de Justice</strong> assermenté près la ${escapeHtml(s.appealCourt)} (rattachement : ${escapeHtml(s.tribunal)}), j'ai été saisi(e) par <strong>${plaintiffsNames}</strong> d'une demande de règlement amiable concernant un différend relatif à : <strong>${escapeHtml(d.disputeCategory)}</strong>.
+              </p>
+
+              <div style="border-left:2.5px solid #1e293b;padding-left:10px;margin:8px 0;background:#f8fafc;padding-top:6px;padding-bottom:6px;">
+                <p style="font-weight:700;font-size:8.5pt;text-transform:uppercase;margin-bottom:3px;">Objet succinct de la demande :</p>
+                <div>${formatMultiline(d.disputeSummary, "Exposé succinct de la demande...")}</div>
+              </div>
+
+              <p style="margin-bottom:8px;">
+                Afin de rechercher ensemble une solution amiable, rapide et équilibrée à ce différend, je vous invite à vous présenter personnellement à la séance de conciliation qui se tiendra :
+              </p>
+
+              <div style="border:1.5px solid #0f172a;padding:8px 12px;margin:8px 0;background:#ffffff;">
+                <p><strong>• Date et heure de la séance :</strong> ${escapeHtml(d.convocationDateTime || 'À préciser')}</p>
+                <p><strong>• Lieu de convocation :</strong> ${escapeHtml(d.permanenceLocation)}</p>
+                <p><strong>• Conciliateur en charge :</strong> ${escapeHtml(s.conciliatorName)}</p>
+              </div>
+
+              <p style="margin-bottom:8px;">
+                <strong>Pièces à apporter :</strong> ${escapeHtml(d.convocationDocs || "Pièce d'identité et justificatifs utiles.")}
+              </p>
+
+              <p style="margin-bottom:8px;">
+                <strong>Rappel important (gratuité, confidentialité et article 750-1 CPC) :</strong> La procédure de conciliation est entièrement <strong>gratuite</strong> et strictement <strong>confidentielle</strong> (article 1531 du Code de procédure civile). Vous pouvez vous faire accompagner d'une personne de votre choix (conjoint, parent, conseil) justifiant d'un mandat écrit. À défaut d'accord amiable ou en cas d'absence, un constat de non-conciliation ou de carence pourra être établi permettant à la partie demanderesse de saisir le tribunal compétent conformément à l'article 750-1 du Code de procédure civile.
+              </p>
+
+              <p>
+                Je vous remercie de bien vouloir confirmer votre présence dès réception de la présente convocation à l'adresse ou au contact suivant : <strong>${escapeHtml(d.conciliatorContact || 'Secrétariat de permanence')}</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Signature manuscrite du conciliateur -->
+          <div style="margin-top:12px;">
+            <div style="display:flex;justify-content:flex-end;">
+              <div class="sign-box sign-box-conciliator" style="width:48%;min-height:95px;">
+                <div>
+                  <p style="font-weight:700;text-transform:uppercase;font-size:7.8pt;">Le Conciliateur de Justice</p>
+                  <p style="font-size:8pt;font-weight:600;margin-top:2px;">${escapeHtml(s.conciliatorName)}</p>
+                </div>
+                <p style="font-size:7.2pt;color:#64748b;">Signature manuscrite et cachet :</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildConstatSheetHTML(copyBadgeText) {
+      const d = currentDraft;
+      if (d.actType === 'convocation') {
+        return buildConvocationSheetHTML(copyBadgeText);
+      }
+
+      const s = currentSettings;
+      const compactClass = d.compactMode ? 'compact-mode' : '';
+      const isDelegated = d.saisineMode === 'deleguee';
+      const isAgreement = (d.actType === 'accord_total' || d.actType === 'accord_partiel' || d.actType === 'accord_homologation');
+      const hasHomologation = isAgreement && (d.includeHomologationPage || d.actType === 'accord_homologation');
+
+      let actTitle = "CONSTAT D'ACCORD TOTAL DE CONCILIATION";
+      let actVisas = isDelegated
+        ? "Conciliation déléguée par le juge (Articles 129-2 à 131 du Code de procédure civile)"
+        : "Conciliation conventionnelle (Articles 1536 à 1541 du Code de procédure civile)";
+
+      if (d.actType === 'accord_partiel') {
+        actTitle = "CONSTAT D'ACCORD PARTIEL DE CONCILIATION";
+        actVisas += " — Accord partiel, le surplus demeurant soumis à la juridiction";
+      } else if (d.actType === 'echec') {
+        actTitle = "CONSTAT DE NON-CONCILIATION (ÉCHEC)";
+        actVisas = isDelegated
+          ? "Conciliation déléguée par le juge — Articles 129-2 et suivants du Code de procédure civile"
+          : "Tentative préalable de conciliation — Article 750-1 et articles 1536 et suivants du Code de procédure civile";
+      } else if (d.actType === 'carence') {
+        actTitle = "CONSTAT DE CARENCE";
+        actVisas = "Absence d'une partie régulièrement convoquée — Article 750-1 du Code de procédure civile";
+      } else if (d.actType === 'accord_homologation') {
+        actTitle = "CONSTAT D'ACCORD DE CONCILIATION (AVEC DEMANDE D'HOMOLOGATION)";
+        actVisas = isDelegated
+          ? "Conciliation déléguée par le juge — Articles 130, 131 et 1565 du Code de procédure civile"
+          : "Conciliation conventionnelle — Articles 1540, 1541, 1565 et 1566 du Code de procédure civile";
+      }
+
+      const section3Heading = isAgreement
+        ? "III. TERMES DE L'ACCORD AMIABLE INTERVENU ENTRE LES PARTIES"
+        : "III. CONSTATATIONS DU CONCILIATEUR DE JUSTICE";
+
+      const homologationClause = hasHomologation
+        ? `<p style="margin-top:6px;font-size:8.6pt;font-weight:700;color:#0f172a;">
+            Demande d'homologation (Art. ${isDelegated ? '131' : '1541'} & 1565 CPC) : Les parties demandent conjointement au juge d'homologuer le présent constat d'accord afin de lui conférer force exécutoire, selon requête conjointe annexée aux présentes.
+           </p>`
+        : '';
+
+      const mentionRequired = isAgreement
+        ? "« Lu et approuvé, bon pour accord »"
+        : "« Lu et pris connaissance »";
+
+      const plaintiffSignBoxes = d.plaintiffs.map((p, i) => `
+        <div class="sign-box">
+          <div>
+            <p style="font-weight:700;text-transform:uppercase;font-size:7.5pt;color:#0f172a;">Demandeur${d.plaintiffs.length > 1 ? ` n° ${i + 1}` : ''}</p>
+            <p style="font-size:7.8pt;font-weight:600;color:#334155;">${escapeHtml(p.title)} ${escapeHtml(p.name || '________________')}</p>
+            <p style="font-style:italic;font-size:7.2pt;color:#475569;margin-top:3px;">Recopier : ${mentionRequired}</p>
+          </div>
+          <p style="font-size:7pt;color:#94a3b8;">Signature manuscrite :</p>
+        </div>
+      `).join('');
+
+      const defendantSignBoxes = d.defendants.map((p, i) => `
+        <div class="sign-box">
+          <div>
+            <p style="font-weight:700;text-transform:uppercase;font-size:7.5pt;color:#0f172a;">Défendeur${d.defendants.length > 1 ? ` n° ${i + 1}` : ''}</p>
+            <p style="font-size:7.8pt;font-weight:600;color:#334155;">${escapeHtml(p.title)} ${escapeHtml(p.name || '________________')}</p>
+            <p style="font-style:italic;font-size:7.2pt;color:#475569;margin-top:3px;">Recopier : ${mentionRequired}</p>
+          </div>
+          <p style="font-size:7pt;color:#94a3b8;">Signature manuscrite :</p>
+        </div>
+      `).join('');
+
+      const conciliatorSignBox = `
+        <div class="sign-box sign-box-conciliator">
+          <div>
+            <p style="font-weight:700;text-transform:uppercase;font-size:7.5pt;color:#0f172a;">Le Conciliateur de Justice</p>
+            <p style="font-size:7.8pt;font-weight:600;color:#334155;">${escapeHtml(s.conciliatorName)}</p>
+            <p style="font-size:7.2pt;color:#64748b;margin-top:3px;">Auxiliaire de justice assermenté</p>
+          </div>
+          <p style="font-size:7pt;color:#94a3b8;">Signature manuscrite et cachet :</p>
+        </div>
+      `;
+
+      const totalBoxes = d.plaintiffs.length + d.defendants.length + 1;
+      const gridClass = totalBoxes <= 3 ? 'sign-grid-3' : 'sign-grid-2';
+
+      return `
+        <article class="a4-sheet ${compactClass}">
+          <div>
+            <div class="doc-header">
+              <div style="font-size:8.2pt;line-height:1.35;">
+                <p class="doc-rf">République Française</p>
+                <p class="doc-motto">Liberté • Égalité • Fraternité</p>
+                <p style="font-weight:700;text-transform:uppercase;">${escapeHtml(s.appealCourt)}</p>
+                <p style="font-weight:600;">${escapeHtml(s.tribunal)}</p>
+                <p>Lieu de tenue : ${escapeHtml(d.permanenceLocation)}</p>
+              </div>
+              <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;">
+                <span class="doc-copy-badge">${escapeHtml(copyBadgeText)}</span>
+                <p style="font-size:8.2pt;margin-top:5px;">Date : <strong>${escapeHtml(d.sessionDate || '____/____/2026')}</strong></p>
+                <p style="font-size:7.8pt;color:#334155;">Réf. : ${escapeHtml(d.caseRef || 'Non renseignée')}</p>
+                <p style="font-size:7.8pt;color:#475569;">Domaine : ${escapeHtml(d.disputeCategory)}</p>
+              </div>
+            </div>
+
+            <div class="doc-title-box">
+              <h2>${actTitle}</h2>
+              <p>${actVisas}</p>
+            </div>
+
+            <div class="doc-section">
+              <h3 class="doc-section-heading">I. Parties en présence</h3>
+              <div class="doc-parties-grid">
+                <div class="doc-party-box">
+                  <p class="doc-party-role">Partie(s) Demanderesse(s)</p>
+                  ${d.plaintiffs.map(formatPartyIdentity).join('')}
+                </div>
+                <div class="doc-party-box">
+                  <p class="doc-party-role">Partie(s) Défenderesse(s)</p>
+                  ${d.defendants.map(formatPartyIdentity).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="doc-section">
+              <h3 class="doc-section-heading">II. Exposé succinct du différend</h3>
+              <div class="doc-text-justify">
+                ${formatMultiline(d.disputeSummary, "Renseignez l'exposé succinct du litige...")}
+              </div>
+            </div>
+
+            <div class="doc-section">
+              <h3 class="doc-section-heading">${section3Heading}</h3>
+              <div class="doc-text-justify doc-terms-quote">
+                ${formatMultiline(d.agreementTerms, "Rédigez ou insérez les clauses de l'accord...")}
+              </div>
+              ${homologationClause}
+            </div>
+          </div>
+
+          <div>
+            <p class="doc-legal-footer">
+              Rappel légal (art. 1531 CPC) : La conciliation est soumise à l'obligation de confidentialité. Les constatations du conciliateur et les déclarations recueillies ne peuvent être ni produites ni invoquées dans la suite de la procédure sans l'accord des parties. Fait à ${escapeHtml(d.permanenceLocation)}, le ${escapeHtml(d.sessionDate)}, en trois (3) exemplaires originaux.
+            </p>
+            <div class="${gridClass}">
+              ${plaintiffSignBoxes}
+              ${defendantSignBoxes}
+              ${conciliatorSignBox}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildHomologationSheetHTML() {
+      const d = currentDraft;
+      const s = currentSettings;
+      const compactClass = d.compactMode ? 'compact-mode' : '';
+      const plaintiffsNames = d.plaintiffs.map(p => `${escapeHtml(p.title)} ${escapeHtml(p.name || '________')}`).join(', ');
+      const defendantsNames = d.defendants.map(p => `${escapeHtml(p.title)} ${escapeHtml(p.name || '________')}`).join(', ');
+
+      return `
+        <article class="a4-sheet ${compactClass}">
+          <div>
+            <div class="doc-header">
+              <div style="font-size:8.3pt;line-height:1.35;">
+                <p class="doc-rf">République Française</p>
+                <p class="doc-motto">Liberté • Égalité • Fraternité</p>
+                <p style="font-weight:700;text-transform:uppercase;">${escapeHtml(s.appealCourt)}</p>
+                <p style="font-weight:700;">${escapeHtml(s.tribunal)}</p>
+              </div>
+              <div style="text-align:right;">
+                <span class="doc-copy-badge">EXEMPLAIRE DESTINÉ AU GREFFE</span>
+                <p style="font-size:8.2pt;margin-top:6px;">Date : <strong>${escapeHtml(d.sessionDate)}</strong></p>
+                <p style="font-size:7.8pt;color:#475569;">Réf. : ${escapeHtml(d.caseRef || 'Non renseignée')}</p>
+              </div>
+            </div>
+
+            <div class="doc-title-box">
+              <h2>REQUÊTE CONJOINTE AUX FINS D'HOMOLOGATION D'UN CONSTAT D'ACCORD</h2>
+              <p>Articles 131, 1541, 1565 et 1566 du Code de procédure civile</p>
+            </div>
+
+            <p style="font-weight:700;margin-bottom:10px;">
+              À Madame ou Monsieur le Président du ${escapeHtml(s.tribunal)} (ou le Juge chargé du dossier),
+            </p>
+
+            <div class="doc-text-justify" style="line-height:1.48;">
+              <p style="margin-bottom:8px;"><strong>LES REQUÉRANTS CONJOINTS SOUSSIGNÉS :</strong></p>
+
+              <div class="doc-parties-grid" style="margin-bottom:10px;">
+                <div class="doc-party-box">
+                  <p class="doc-party-role">1. Partie(s) Demanderesse(s)</p>
+                  ${d.plaintiffs.map(formatPartyIdentity).join('')}
+                </div>
+                <div class="doc-party-box">
+                  <p class="doc-party-role">2. Partie(s) Défenderesse(s)</p>
+                  ${d.defendants.map(formatPartyIdentity).join('')}
+                </div>
+              </div>
+
+              <p style="margin-bottom:6px;"><strong>ONT L'HONNEUR DE VOUS EXPOSER :</strong></p>
+
+              <p style="margin-bottom:8px;">
+                Qu'à la suite d'un différend relatif à un litige de nature <strong>${escapeHtml(d.disputeCategory)}</strong>, les parties ont participé à une tentative de conciliation menée par <strong>${escapeHtml(s.conciliatorName)}</strong>, Conciliateur de Justice, le <strong>${escapeHtml(d.sessionDate)}</strong> (${escapeHtml(d.permanenceLocation)}).
+              </p>
+
+              <p style="margin-bottom:8px;">
+                Qu'au terme de cette conciliation, les requérants sont parvenus à un accord amiable complet formalisé par un <strong>Constat d'accord de conciliation</strong> signé en date du <strong>${escapeHtml(d.sessionDate)}</strong>, dont un exemplaire original est annexé à la présente requête.
+              </p>
+
+              <p style="margin-bottom:8px;">
+                Qu'en application des dispositions des articles 131, 1541, 1565 et 1566 du Code de procédure civile, les parties sollicitent conjointement qu'il vous plaise d'homologuer cet accord afin de lui conférer <strong>force exécutoire</strong>.
+              </p>
+
+              <p style="font-weight:700;margin-top:8px;">PAR CES MOTIFS :</p>
+              <p>
+                Plaise à Madame ou Monsieur le Juge de bien vouloir <strong>HOMOLOGUER</strong> le constat d'accord de conciliation signé le <strong>${escapeHtml(d.sessionDate)}</strong> entre <strong>${plaintiffsNames}</strong> et <strong>${defendantsNames}</strong>, et lui conférer force exécutoire.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:8.5pt;margin-bottom:6px;">Fait à ${escapeHtml(d.permanenceLocation)}, le ${escapeHtml(d.sessionDate)}.</p>
+            <div class="sign-grid-2">
+              <div class="sign-box">
+                <div>
+                  <p style="font-weight:700;text-transform:uppercase;font-size:7.8pt;">Signature(s) Demandeur(s)</p>
+                  <p style="font-size:8pt;color:#334155;">${plaintiffsNames}</p>
+                  <p style="font-style:italic;font-size:7.4pt;color:#475569;margin-top:4px;">Recopier : « Lu et approuvé, bon pour requête conjointe »</p>
+                </div>
+                <p style="font-size:7.2pt;color:#94a3b8;">Signature(s) manuscrite(s) :</p>
+              </div>
+              <div class="sign-box">
+                <div>
+                  <p style="font-weight:700;text-transform:uppercase;font-size:7.8pt;">Signature(s) Défendeur(s)</p>
+                  <p style="font-size:8pt;color:#334155;">${defendantsNames}</p>
+                  <p style="font-style:italic;font-size:7.4pt;color:#475569;margin-top:4px;">Recopier : « Lu et approuvé, bon pour requête conjointe »</p>
+                </div>
+                <p style="font-size:7.2pt;color:#94a3b8;">Signature(s) manuscrite(s) :</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updatePreview(shouldSave = true) {
+      if (shouldSave) {
+        saveDraftOnly();
+      }
+
+      const d = currentDraft;
+      const isAgreement = (d.actType === 'accord_total' || d.actType === 'accord_partiel' || d.actType === 'accord_homologation');
+      const hasHomologation = isAgreement && (d.includeHomologationPage || d.actType === 'accord_homologation');
+      const firstBadge = d.actType === 'convocation'
+        ? 'CONVOCATION DESTINÉE AU DÉFENDEUR (APERÇU)'
+        : 'EXEMPLAIRE N° 1 : DEMANDEUR (APERÇU)';
+
+      const container = document.getElementById('print-container');
+      let html = buildConstatSheetHTML(firstBadge);
+      if (hasHomologation) {
+        html += buildHomologationSheetHTML();
+      }
+      container.innerHTML = html;
+
+      measureA4FillRatio();
+    }
+
+    // =========================================================================
+    // 7. INDICATEUR VISUEL DE REMPLISSAGE PAGE A4 (OPTION 3)
+    // =========================================================================
+    function measureA4FillRatio() {
+      const sheet = document.querySelector('#print-container .a4-sheet');
+      if (!sheet) return;
+
+      // Hauteur de référence d'une page A4 en pixels (297mm ≈ 1122px à 96dpi)
+      const standardA4HeightPx = 1122;
+      const actualHeight = sheet.scrollHeight;
+      const ratio = Math.round((actualHeight / standardA4HeightPx) * 100);
+
+      const bar = document.getElementById('a4-meter-bar');
+      const text = document.getElementById('a4-meter-text');
+
+      bar.style.width = `${Math.min(ratio, 100)}%`;
+      text.classList.remove('meter-ok', 'meter-warn', 'meter-danger');
+
+      if (ratio <= 94) {
+        bar.style.backgroundColor = '#10b981';
+        text.classList.add('meter-ok');
+        text.textContent = `${ratio} % — Tout tient sur 1 page A4`;
+      } else if (ratio <= 102) {
+        bar.style.backgroundColor = '#f59e0b';
+        text.classList.add('meter-warn');
+        text.textContent = `${ratio} % — Limite de page A4 (Mode compact conseillé)`;
+      } else {
+        bar.style.backgroundColor = '#e11d48';
+        text.classList.add('meter-danger');
+        text.textContent = `${ratio} % — Risque de débordement sur 2 pages ! Activez le Mode compact`;
+      }
+    }
+
+    // =========================================================================
+    // 8. CONTRÔLE DE COHÉRENCE AVANT IMPRESSION (OPTION 2a)
+    // =========================================================================
+    function runPrePrintAudit() {
+      saveDraftOnly();
+      const d = currentDraft;
+      const issues = [];
+      firstAuditIssueTarget = null;
+
+      const setTarget = (tab, focusId) => {
+        if (!firstAuditIssueTarget) {
+          firstAuditIssueTarget = { tab, focusId };
+        }
+      };
+
+      // 1. Vérifier les crochets non remplis [...] dans l'exposé et les termes
+      const bracketRegex = /\[[^\]]+\]/g;
+      const summaryBrackets = (d.disputeSummary || '').match(bracketRegex);
+      if (summaryBrackets && summaryBrackets.length > 0) {
+        issues.push(`Champs entre crochets non complétés dans l'exposé du différend : ${[...new Set(summaryBrackets)].join(', ')}`);
+        setTarget('redaction', 'disputeSummary');
+      }
+
+      if (d.actType !== 'convocation') {
+        const termsBrackets = (d.agreementTerms || '').match(bracketRegex);
+        if (termsBrackets && termsBrackets.length > 0) {
+          issues.push(`Champs entre crochets non complétés dans les termes de l'accord : ${[...new Set(termsBrackets)].join(', ')}`);
+          setTarget('redaction', 'agreementTerms');
+        }
+      }
+
+      // 2. Vérifier identité des demandeurs et défendeurs
+      d.plaintiffs.forEach((p, idx) => {
+        if (!p.name || !p.name.trim()) {
+          issues.push(`Identité manquante pour la partie demanderesse n° ${idx + 1}.`);
+          setTarget('acte', 'plaintiffs-list');
+        }
+      });
+
+      d.defendants.forEach((p, idx) => {
+        if (!p.name || !p.name.trim()) {
+          issues.push(`Identité manquante pour la partie défenderesse n° ${idx + 1}.`);
+          setTarget('acte', 'defendants-list');
+        }
+      });
+
+      // 3. Vérifier date et lieu
+      if (!d.sessionDate || !d.sessionDate.trim()) {
+        issues.push("Date de la séance / de l'acte non renseignée.");
+        setTarget('acte', 'sessionDate');
+      }
+
+      if (!d.permanenceLocation || !d.permanenceLocation.trim()) {
+        issues.push("Lieu de permanence / juridiction non renseigné.");
+        setTarget('acte', 'permanenceLocation');
+      }
+
+      // 4. Vérification spécifique convocation amiable
+      if (d.actType === 'convocation' && (!d.convocationDateTime || !d.convocationDateTime.trim())) {
+        issues.push("Date et heure de la séance de convocation non précisées.");
+        setTarget('acte', 'convocationDateTime');
+      }
+
+      return issues;
+    }
+
+    function initiatePrintCheck() {
+      const issues = runPrePrintAudit();
+      if (issues.length === 0) {
+        proceedToPrint();
+        return;
+      }
+
+      const listEl = document.getElementById('audit-issues-list');
+      listEl.innerHTML = issues.map(msg => `<li>⚠️ ${escapeHtml(msg)}</li>`).join('');
+      document.getElementById('modal-audit').classList.remove('hidden');
+    }
+
+    function fixAuditIssues() {
+      closeModal('modal-audit');
+      if (firstAuditIssueTarget) {
+        switchTab(firstAuditIssueTarget.tab);
+        const el = document.getElementById(firstAuditIssueTarget.focusId);
+        if (el) el.focus();
+      }
+    }
+
+    function proceedToPrint() {
+      closeModal('modal-audit');
+      saveDraftOnly();
+      const d = currentDraft;
+      const container = document.getElementById('print-container');
+
+      if (d.actType === 'convocation') {
+        const convLabels = [
+          'CONVOCATION — EXEMPLAIRE DESTINÉ AU DÉFENDEUR',
+          'CONVOCATION — COPIE POUR INFORMATION AU DEMANDEUR / DOSSIER'
+        ];
+        container.innerHTML = convLabels.map(label => buildConstatSheetHTML(label)).join('');
+      } else {
+        const isAgreement = (d.actType === 'accord_total' || d.actType === 'accord_partiel' || d.actType === 'accord_homologation');
+        const hasHomologation = isAgreement && (d.includeHomologationPage || d.actType === 'accord_homologation');
+
+        const copyLabels = [
+          'EXEMPLAIRE N° 1 : DEMANDEUR',
+          'EXEMPLAIRE N° 2 : DÉFENDEUR',
+          'EXEMPLAIRE N° 3 : CONCILIATEUR / GREFFE'
+        ];
+
+        let printHtml = copyLabels.map(label => buildConstatSheetHTML(label)).join('');
+        if (hasHomologation) {
+          printHtml += buildHomologationSheetHTML();
+        }
+        container.innerHTML = printHtml;
+      }
+
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          updatePreview(false);
+        }, 400);
+      }, 120);
+    }
+
+    // =========================================================================
+    // 9. BILAN STATISTIQUE ANONYME & CLÔTURE RGPD
+    // =========================================================================
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_STATS_KEY);
+        statsHistory = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        statsHistory = [];
+      }
+      updateStatsBadge();
+    }
+
+    function updateStatsBadge() {
+      document.getElementById('stats-badge-count').textContent = statsHistory.length;
+    }
+
+    function recordAnonymousCase() {
+      saveDraftOnly();
+      const d = currentDraft;
+      const actLabels = {
+        accord_total: 'Accord total',
+        accord_partiel: 'Accord partiel',
+        echec: 'Non-conciliation (Échec)',
+        carence: 'Carence',
+        accord_homologation: 'Accord + Homologation',
+        convocation: 'Convocation amiable'
+      };
+
+      statsHistory.push({
+        date: d.sessionDate || new Date().toLocaleDateString('fr-FR'),
+        location: d.permanenceLocation || 'Non précisé',
+        saisine: d.saisineMode === 'deleguee' ? 'Conciliation déléguée' : 'Conciliation conventionnelle',
+        category: d.disputeCategory || 'Autre',
+        outcome: actLabels[d.actType] || d.actType
+      });
+
+      localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(statsHistory));
+      updateStatsBadge();
+    }
+
+    function openStatsModal() {
+      const box = document.getElementById('stats-summary-content');
+      if (statsHistory.length === 0) {
+        box.innerHTML = `
+          <div style="padding:20px;text-align:center;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
+            <p style="font-weight:700;color:#334155;">Aucun dossier comptabilisé pour le moment.</p>
+            <p style="font-size:12px;color:#64748b;margin-top:4px;">Lorsque vous cliquez sur « Effacer le dossier » en fin de séance, le dossier est enregistré ici de manière anonyme.</p>
+          </div>
+        `;
+      } else {
+        const byCategory = {};
+        const byOutcome = {};
+        statsHistory.forEach(item => {
+          byCategory[item.category] = (byCategory[item.category] || 0) + 1;
+          byOutcome[item.outcome] = (byOutcome[item.outcome] || 0) + 1;
+        });
+
+        const catRows = Object.entries(byCategory).map(([k, v]) => `<div>${escapeHtml(k)} : <strong>${v}</strong></div>`).join('');
+        const outRows = Object.entries(byOutcome).map(([k, v]) => `<div>${escapeHtml(k)} : <strong>${v}</strong></div>`).join('');
+        const recentRows = statsHistory.slice().reverse().map(item => `
+          <tr>
+            <td>${escapeHtml(item.date)}</td>
+            <td>${escapeHtml(item.category)}</td>
+            <td>${escapeHtml(item.saisine)}</td>
+            <td><strong>${escapeHtml(item.outcome)}</strong></td>
+          </tr>
+        `).join('');
+
+        box.innerHTML = `
+          <div class="stats-cards-grid">
+            <div class="stat-card" style="background:#eff6ff;border-color:#bfdbfe;">
+              <div style="font-size:11px;font-weight:700;color:#1e40af;">TOTAL DOSSIERS</div>
+              <div style="font-size:24px;font-weight:700;color:#1e3a8a;">${statsHistory.length}</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">PAR NATURE DE LITIGE</div>
+              <div style="font-size:12px;line-height:1.5;">${catRows}</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:11px;font-weight:700;color:#475569;margin-bottom:4px;">PAR ISSUE</div>
+              <div style="font-size:12px;line-height:1.5;">${outRows}</div>
+            </div>
+          </div>
+          <div style="border:1px solid #e2e8f0;border-radius:10px;overflow-x:auto;">
+            <table class="stat-table">
+              <thead>
+                <tr style="background:#f8fafc;">
+                  <th>Date</th>
+                  <th>Nature du litige</th>
+                  <th>Cadre</th>
+                  <th>Issue</th>
+                </tr>
+              </thead>
+              <tbody>${recentRows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+      document.getElementById('modal-stats').classList.remove('hidden');
+    }
+
+    function exportStatsCSV() {
+      if (statsHistory.length === 0) {
+        showToast("Aucune donnée statistique à exporter.");
+        return;
+      }
+      const headers = ['Date', 'Lieu de permanence', 'Cadre de saisine', 'Nature du litige', 'Issue'];
+      const rows = statsHistory.map(item => [
+        item.date,
+        item.location,
+        item.saisine,
+        item.category,
+        item.outcome
+      ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(';'));
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Bilan_Statistique_Conciliateur_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Export CSV téléchargé.");
+    }
+
+    function clearAllStats() {
+      statsHistory = [];
+      localStorage.removeItem(STORAGE_STATS_KEY);
+      updateStatsBadge();
+      openStatsModal();
+      showToast("Compteur statistique réinitialisé.");
+    }
+
+    function openResetModal() {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    }
+
+    function confirmResetCase() {
+      const shouldRecord = document.getElementById('incrementStatBeforeReset').checked;
+      if (shouldRecord) {
+        recordAnonymousCase();
+      }
+
+      localStorage.removeItem(STORAGE_DRAFT_KEY);
+      currentDraft = {
+        memoDemand: '',
+        memoDefense: '',
+        memoBlockers: '',
+        memoKeyFigures: '',
+        actType: 'accord_total',
+        includeHomologationPage: false,
+        compactMode: false,
+        saisineMode: 'deleguee',
+        disputeCategory: "Bail d'habitation",
+        permanenceLocation: currentSettings.locations[0] || '',
+        sessionDate: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
+        caseRef: '',
+        convocationDateTime: '',
+        conciliatorContact: 'conciliateur.rueil@justice.fr',
+        convocationDocs: "Une pièce d'identité en cours de validité, le contrat ou bail concerné, les factures, devis, décomptes et l'ensemble des échanges écrits.",
+        plaintiffs: [
+          {
+            id: 'p1',
+            type: 'physique',
+            title: 'Madame',
+            name: '',
+            siret: '',
+            address: '',
+            quality: 'Comparante en personne'
+          }
+        ],
+        defendants: [
+          {
+            id: 'd1',
+            type: 'physique',
+            title: 'Monsieur',
+            name: '',
+            siret: '',
+            address: '',
+            quality: 'Comparant en personne'
+          }
+        ],
+        disputeSummary: '',
+        agreementTerms: ''
+      };
+
+      renderLocationOptions();
+      renderPartiesLists();
+      populateFormFromDraft();
+      updatePreview();
+      closeModal('modal-reset');
+      showToast(shouldRecord
+        ? "Dossier comptabilisé en statistique anonyme et données nominatives effacées."
+        : "Données nominatives effacées. Nouveau dossier prêt.");
+    }
+
+    // =========================================================================
+    // 10. UTILITAIRES MODALES, ÉCHAPPEMENT & TOASTS
+    // =========================================================================
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatMultiline(text, placeholder) {
+      if (!text || !text.trim()) {
+        return `<span style="color:#94a3b8;font-style:italic;">${placeholder}</span>`;
+      }
+      return escapeHtml(text).replace(/\n/g, '<br>');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4500);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-banner').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
